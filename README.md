@@ -1,3 +1,35 @@
+# Detecção de Anomalias em Transações de Cartão de Crédito
+
+Projeto desenvolvido como desafio prático da DIO com o objetivo de construir e avaliar modelos de Machine Learning para identificar transações fraudulentas em uma base altamente desbalanceada.
+
+## 1. Problema e Exploração dos Dados
+* **Base de dados:** 284.807 transações reais de cartão de crédito (`creditcard.csv`), carregadas diretamente via URL.
+* **Desbalanceamento:** Apenas **0,173%** das transações correspondem a fraudes (`Class = 1`), enquanto **99,827%** são transações legítimas (`Class = 0`).
+* **Métricas adotadas:** Como a acurácia tradicional engana em bases desbalanceadas, o foco da avaliação foi **Precisão**, **Recall** e **F1-Score** na classe de fraude, além das curvas **ROC** e **Precisão-Recall**.
+
+## 2. Preparação dos Dados
+* Transformação logarítmica (`np.log1p`) aplicada na coluna `Amount` para reduzir o impacto de valores extremos.
+* Padronização (`StandardScaler`) aplicada em `Amount` e `Time`.
+* Divisão estratificada (`stratify=y`) em 80% treino e 20% teste, preservando a proporção exata de 0,173% de fraudes em ambos os conjuntos.
+
+## 3. Comparação dos Modelos (Classe 1 - Fraude)
+Foram treinados três algoritmos diferentes para comparar o desempenho na detecção de fraudes:
+
+| Modelo | Precisão (Fraude) | Recall (Fraude) | Destaque |
+| :--- | :---: | :---: | :--- |
+| **Regressão Logística** | 0.8267 | ~0.63 | Baseline simples, deixou passar muitas fraudes |
+| **Random Forest (Balanced)** | 0.9610 | ~0.75 | Alta precisão, mas menor alcance na detecção |
+| **XGBoost** | 0.8901 | ~0.82 | Melhor equilíbrio geral entre precisão e captura de fraudes |
+
+## 4. Ajuste de Limiar (Threshold) e Explicabilidade (SHAP)
+* **Ajuste de Limiar:** Ao reduzir o limiar de decisão do **XGBoost** de `0.5` para `0.3`, o modelo aumentou sua sensibilidade para capturar mais fraudes (elevando o Recall), mantendo uma precisão sólida de **0.871** (~87%).
+* **Explicabilidade com SHAP:** A análise dos valores SHAP mostrou que as componentes principais **`V14`**, **`V4`**, **`V12`** e **`V10`** são os fatores que mais influenciam o modelo na hora de apontar uma suspeita de fraude.
+
+## 5. Tecnologias Utilizadas
+* Python, Pandas, NumPy, Matplotlib, Seaborn, Scikit-Learn, XGBoost e SHAP (executado via Google Colab).
+
+
+
 # 🛡️ AI Guardrail: Detector de Indirect Prompt Injection em PDFs
 
 Projeto prático desenvolvido durante a formação **Agentes de IA do Zero à Prática (DIO)**, focado em segurança para Modelos de Linguagem (OWASP Top 10 for LLMs - LLM01: Prompt Injection).
