@@ -1,3 +1,21 @@
+# 🛡️ Portfólio de Cibersegurança, Dados e IA
+
+Bem-vindo ao meu repositório de estudos práticos! Aqui reúno meus projetos desenvolvidos com **Python**, **Análise de Dados**, **Machine Learning** e **Segurança da Informação**, aplicando a lógica de proteção e integridade de dados em diferentes cenários.
+
+## 📂 Projetos do Repositório
+
+* 🚢 **Limpeza e Processamento de Dados (`/_dados_titanic.ipynb`):** Pipeline automatizado em Python (Pandas) para diagnóstico, tratamento de valores ausentes (`NaN`), transformação de variáveis para IA, validação de integridade (`assert`) e exportação de dados limpos em `.csv`.
+* 🔍 **Detecção de Fraudes com Machine Learning (`detector_fraudes_ml.ipynb` e `deteccao_fraudes.ipynb`):** Análise de padrões e modelos preditivos para identificar anomalias e comportamentos suspeitos em transações.
+* 🔐 **Criptografia com Cifra de César (`cifra_cesar.py`):** Script em Python para cifrar e decifrar mensagens, aplicando conceitos clássicos de criptografia.
+* 🔑 **Gerador de Senhas Seguras (`gerador_senhas.py`):** Ferramenta automatizada para criação de senhas fortes e aleatórias.
+
+## 🛠️ Tecnologias Utilizadas
+* **Linguagem:** Python
+* **Bibliotecas:** Pandas, Seaborn, Scikit-Learn
+* **Ambiente:** Google Colab & GitHub
+
+
+
 # Detecção de Anomalias em Transações de Cartão de Crédito
 
 Projeto desenvolvido como desafio prático da DIO com o objetivo de construir e avaliar modelos de Machine Learning para identificar transações fraudulentas em uma base altamente desbalanceada.
